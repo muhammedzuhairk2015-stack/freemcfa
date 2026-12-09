@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Discord Server</title>
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --bg-card: #1a1a2e;
+    --purple: #5865f2;
+    --blue: #5486f2;
+    --text: #e0e0e0;
+    --muted: #7f8c8d;
+    --glow-p: 0 0 10px var(--purple), 0 0 20px var(--purple);
+    --glow-b: 0 0 15px var(--blue), 0 0 35px var(--blue);
+    --r: 0.5rem;
+    --ease: 0.3s ease;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .back-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--ease);
+  }
+  .back-link:hover { color: var(--purple); transform: translateX(-5px); }
+  .back-link svg { width: 18px; height: 18px; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 60px 20px 40px; text-align: center; }
+
+  /* Header */
+  header .server-icon {
+    width: 180px; height: 180px;
+    border: 4px solid var(--purple);
+    border-radius: 50%;
+    margin: 20px auto;
+    box-shadow: var(--glow-p), 0 10px 30px rgba(0,0,0,.5);
+    transition: var(--ease);
+  }
+  header .server-icon:hover { transform: scale(1.05); }
+
+  .server-name { font-size: 2.8rem; color: var(--purple); margin: 20px 0 10px; }
+  .server-description { font-size: 1.15rem; color: var(--muted); max-width: 600px; margin: 0 auto 15px; }
+  .member-count { color: var(--blue); font-size: .95rem; }
+
+  /* Join button */
+  .join-section { margin: 40px 0; }
+  .join-button {
+    display: inline-block;
+    padding: 18px 44px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    border-radius: 50px;
+    box-shadow: var(--glow-b);
+    position: relative;
+    overflow: hidden;
+    transition: var(--ease);
+  }
+  .join-button::before {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+    transition: var(--ease);
+  }
+  .join-button:hover::before { left: 100%; }
+  .join-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 0 35px var(--purple), 0 0 70px var(--blue);
+  }
+
+  /* MCFA reward section */
+  .reward-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--bg-card), #16213e);
+    border: 2px solid var(--blue);
+    border-radius: 20px;
+    padding: 45px 30px;
+    margin: 30px 0;
+    box-shadow: 0 0 30px rgba(84,134,242,.3);
+  }
+  .reward-section::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(84,134,242,.12), transparent);
+    transform: translateX(-100%);
+    transition: var(--ease);
+  }
+  .reward-section:hover::before { transform: translateX(100%); }
+  .reward-badge { font-size: 4rem; display: block; margin: 0 auto 15px; filter: drop-shadow(0 0 20px var(--purple)); }
+  .reward-section h2 { color: var(--purple); font-size: 2rem; margin-bottom: 12px; }
+  .reward-section p { color: var(--muted); margin-bottom: 20px; }
+  .invite-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    box-shadow: 0 0 15px var(--purple);
+    margin-bottom: 5px;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid #3a3a5c;
+    border-radius: var(--r);
+    padding: 25px;
+    text-align: left;
+    transition: var(--ease);
+  }
+  .feature-card:hover { border-color: var(--purple); transform: translateY(-5px); }
+  .feature-card h3 { color: var(--purple); margin-bottom: 8px; }
+  .feature-card p { color: var(--muted); font-size: .9rem; }
+
+  .footer {
+    margin-top: 50px; padding: 20px 0;
+    text-align: center; color: var(--muted); font-size: .9rem;
+  }
+  .footer a { color: var(--purple); text-decoration: none; font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .server-name { font-size: 2rem; }
+    .server-icon { width: 140px; height: 140px; }
+    .join-button { padding: 14px 28px; font-size: 1.1rem; }
+    .reward-section { padding: 30px 18px; margin: 25px 0; }
+    .reward-badge { font-size: 3rem; }
+    .reward-section h2 { font-size: 1.5rem; }
+    .invite-count { width: 50px; height: 50px; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<a href="https://discord.gg/UcseZcaBWk" class="back-link" target="_blank">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M5 12h14M12 5l7 7-7 7"/>
+  </svg>
+  Back to Discord
+</a>
+
+<main>
+  <header>
+    <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Server Icon" class="server-icon">
+    <h1 class="server-name">My Discord Server</h1>
+    <p class="server-description">A vibrant community for gamers and friends. Join us and connect with fellow players!</p>
+    <p class="member-count">123 members</p>
+  </header>
+
+  <section class="join-section">
+    <a href="https://discord.gg/UcseZcaBWk" class="join-button" target="_blank">Join Server</a>
+  </section>
+
+  <section class="reward-section">
+    <div class="reward-badge">🏆</div>
+    <h2>INVITE 3 PEOPLE AND GET MCFA!</h2>
+    <p>Invite 3 people to the Discord server to earn the MCFA reward. Once they join, you'll receive the special MCFA badge and role.</p>
+    <div class="invite-count">3</div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>Join the Community</h3>
+      <p>Connect with fellow gamers and make new friends in a friendly, welcoming space.</p>
+    </div>
+    <div class="feature-card">
+      <h3>MCFA Reward</h3>
+      <p>Invite 3 people and earn the exclusive MCFA badge on your account.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Events &amp; Fun</h3>
+      <p>Stay tuned for game nights, hangouts, and community events.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Created for your Discord community &nbsp;|&nbsp; <a href="https://discord.gg/UcseZcaBWk" target="_blank">Discord</a></p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Click ripple effect on the join button
+  const joinButton = document.querySelector('.join-button');
+  if (joinButton) {
+    joinButton.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.style.cssText = 'position:absolute;background:rgba(255,255,255,.3);border-radius:50%;transform:scale(0);left:' + (e.clientX - rect.left) + 'px;top:' + (e.clientY - rect.top) + 'px;width:0;height:0;animation:ripple .6s ease-out forwards;pointer-events:none;';
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  }
+  const style = document.createElement('style');
+  style.textContent = '@keyframes ripple{to{transform:scale(4);opacity:0}}';
+  document.head.appendChild(style);
+});
+</script>
+
+</body>
+</html>
